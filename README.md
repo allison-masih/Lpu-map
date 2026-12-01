@@ -18,3 +18,5 @@ Open http://localhost:3000. Run `npm run build` for a production build, `npm sta
 The 2D map in `public/assets/maps/campus-map.svg` and walking graph in `src/data/campus.js` are based on the supplied north and south sketches. The paths from the red lines are rendered as paved footpaths; vehicle roads are not automatically walkable. The sketches are schematic and not to scale. Stops near buildings are points on the paths, not confirmed entrances. There is no real-world distance, walking-time estimate or live GPS positioning; accurate mapping and verification are still needed.
 
 The graph uses relative image coordinates and weights, not metres. Search includes mapped path points and visual-only landmarks. Run `npm test` for route calculation checks.
+
+The December south sketch adds Blocks 25–38 and a warehouse as schematic searchable landmarks. Their map position relative to the previous sketch, parking identity, entrances, and footpaths require confirmation. No walking graph connections to these landmarks are assumed.

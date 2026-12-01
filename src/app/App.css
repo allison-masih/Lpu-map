@@ -8,3 +8,4 @@
 .map-scroll.is-dragging{cursor:grabbing}.map-content img{-webkit-user-drag:none;pointer-events:none}.map-scroll:focus-visible{outline:3px solid #d58f43;outline-offset:-3px}
 @media(max-width:760px){.map-area{min-height:0;height:55vh;max-height:600px}}
 .map-stage{position:relative;display:flex;align-items:center;justify-content:center}.map-content{flex:none}.zoom .fit-map{width:auto;padding:0 9px;font-size:11px;font-weight:700}
+.landmark-highlight{position:absolute;z-index:3;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;background:#f9faf4;border:3px solid #1c6d7e;color:#1c6d7e;border-radius:50%;font-size:23px;line-height:1;box-shadow:0 2px 8px #2346;pointer-events:none}

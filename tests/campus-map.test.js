@@ -31,3 +31,20 @@ test('hostel and mall paths use the user-confirmed crossings', () => {
   assert.ok(hostelToMall.path.includes('gh2-south-middle'));
   assert.ok(hostelToMall.path.includes('mall-midpoint'));
 });
+
+test('southern blocks are reference landmarks and do not create unconfirmed walking routes', async () => {
+  const { landmarks, mapWidth, mapHeight } = await import('../src/data/campus.js');
+  assert.equal(mapWidth, 1886);
+  assert.equal(mapHeight, 3850);
+  for (let number = 25; number <= 38; number++) {
+    const id = `block-${number}`;
+    const block = landmarks.find(item => item.id === id);
+    assert.ok(block, `missing ${id}`);
+    assert.ok(block.x >= 0 && block.x <= 100 && block.y >= 0 && block.y <= 100);
+    assert.equal(nodes.some(node => node.id === id), false);
+    assert.equal(findRoute(nodes, connections, 'student-entry', id), null);
+  }
+  const entry = nodes.find(node => node.id === 'student-entry');
+  assert.ok(Math.abs(entry.x * mapWidth / 100 - 800 - 669) < 1e-9);
+  assert.ok(Math.abs(entry.y * mapHeight / 100 - 90) < 1e-9);
+});

@@ -3,10 +3,10 @@
 // Coordinates are percentages of the image; distances are relative image pixels,
 // not metres or walking times. Stops indicate points on the path near landmarks,
 // not confirmed entrances. Hidden vertices preserve bends and intersections.
-export const mapWidth = 1536;
+export const mapWidth = 1886;
 const width = mapWidth;
-const xOffset = 450;
-export const mapHeight = 2700;
+const xOffset = 800;
+export const mapHeight = 3850;
 const height = mapHeight;
 const point = (id, px, py, name, category) => ({
   id, x: (px + xOffset) / width * 100, y: py / height * 100,
@@ -137,5 +137,21 @@ export const landmarks = [
   point('south-park-landmark', 530, 2186, 'Park', 'Park'),
   point('parking', 610, 2400, 'Car Parking', 'Parking'),
   point('car-gate', 250, 45, 'Car main gate', 'Vehicle entry'),
+  // Southern blocks are visual references only until footpaths are confirmed.
+  point('block-25', -640, 2900, 'Block 25', 'Block'),
+  point('block-26', -520, 2900, 'Block 26', 'Block'),
+  point('block-27', -400, 2900, 'Block 27', 'Block'),
+  point('block-28', -280, 2900, 'Block 28', 'Block'),
+  point('block-29', -160, 2900, 'Block 29', 'Block'),
+  point('block-30', -40, 2900, 'Block 30', 'Block'),
+  point('block-31', 80, 2900, 'Block 31', 'Block'),
+  point('block-32', 80, 3020, 'Block 32', 'Block'),
+  point('block-33', 80, 3140, 'Block 33', 'Block'),
+  point('block-34', 80, 3290, 'Block 34', 'Block'),
+  point('block-35', -135, 3330, 'Block 35', 'Block'),
+  point('block-36', -280, 3260, 'Block 36', 'Block'),
+  point('block-37', -365, 3150, 'Block 37', 'Block'),
+  point('block-38', -545, 3065, 'Block 38', 'Block'),
+  point('warehouse', 585, 3410, 'Warehouse', 'Landmark'),
 ];
 export const mapImage = '/assets/maps/campus-map.svg';
