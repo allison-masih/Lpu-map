@@ -6,7 +6,7 @@
 export const mapWidth = 1886;
 const width = mapWidth;
 const xOffset = 800;
-export const mapHeight = 3850;
+export const mapHeight = 3610;
 const height = mapHeight;
 const point = (id, px, py, name, category) => ({
   id, x: (px + xOffset) / width * 100, y: py / height * 100,
@@ -75,6 +75,29 @@ export const nodes = [
   point('robo-junction', 61, 2179),
   point('west-edge', 0, 2179),
   point('robo-path', 61, 2424, 'Path by Robo Park', 'Park'),
+  // User-described path from Robo Park alongside blocks 25–34; stops are near blocks, not entrances.
+  point('block-25-path', -640, 2588, 'Path by Block 25', 'Block'),
+  point('block-26-path', -520, 2588, 'Path by Block 26', 'Block'),
+  point('block-27-path', -400, 2588, 'Path by Block 27', 'Block'),
+  point('block-28-path', -280, 2588, 'Path by Block 28', 'Block'),
+  point('block-29-path', -160, 2588, 'Path by Block 29', 'Block'),
+  point('block-30-path', -40, 2588, 'Path by Block 30', 'Block'),
+  point('block-31-path', 80, 2588, 'Path by Block 31', 'Block'),
+  point('block-32-path', 155, 2780, 'Path by Block 32', 'Block'),
+  point('block-33-path', 155, 2900, 'Path by Block 33', 'Block'),
+  point('block-34-path', 155, 3050, 'Path by Block 34', 'Block'),
+  point('block-34-south-bend', 155, 3155),
+  point('block-35-path', -130, 3155, 'Path by Block 35', 'Block'),
+  point('block-35-west-bend', -200, 3140),
+  point('block-36-path', -330, 3105, 'Path by Block 36', 'Block'),
+  point('block-36-west-bend', -395, 3055),
+  point('block-37-path', -455, 2985, 'Path by Block 37', 'Block'),
+  point('block-38-east-bend', -455, 2895),
+  point('block-38-path', -545, 2895, 'Path by Block 38', 'Block'),
+  point('block-25-west-bend', -715, 2588),
+  point('block-38-west-bend', -715, 2895),
+  point('block-row-junction', 61, 2588),
+  point('block-row-turn', 155, 2588),
 ];
 
 export const locations = nodes.filter(node => node.name);
@@ -110,6 +133,18 @@ const pairs = [
   ['crossing-west', 'mall-corner'], ['mall-corner', 'mall-path'], ['mall-path', 'mall-midpoint'], ['mall-midpoint', 'mall-edge'],
   ['crossing-west', 'building-path'], ['building-path', 'robo-corner'],
   ['robo-corner', 'robo-junction'], ['robo-junction', 'west-edge'], ['robo-junction', 'robo-path'],
+  ['robo-path', 'block-row-junction'], ['block-row-junction', 'block-30-path'],
+  ['block-30-path', 'block-29-path'], ['block-29-path', 'block-28-path'],
+  ['block-28-path', 'block-27-path'], ['block-27-path', 'block-26-path'],
+  ['block-26-path', 'block-25-path'], ['block-row-junction', 'block-31-path'],
+  ['block-31-path', 'block-row-turn'], ['block-row-turn', 'block-32-path'],
+  ['block-32-path', 'block-33-path'], ['block-33-path', 'block-34-path'],
+  ['block-34-path', 'block-34-south-bend'], ['block-34-south-bend', 'block-35-path'],
+  ['block-35-path', 'block-35-west-bend'], ['block-35-west-bend', 'block-36-path'],
+  ['block-36-path', 'block-36-west-bend'], ['block-36-west-bend', 'block-37-path'],
+  ['block-37-path', 'block-38-east-bend'], ['block-38-east-bend', 'block-38-path'],
+  ['block-25-path', 'block-25-west-bend'], ['block-25-west-bend', 'block-38-west-bend'],
+  ['block-38-west-bend', 'block-38-path'],
 ];
 const byId = new Map(nodes.map(node => [node.id, node]));
 export const connections = pairs.map(([from, to]) => {
@@ -137,21 +172,21 @@ export const landmarks = [
   point('south-park-landmark', 530, 2186, 'Park', 'Park'),
   point('parking', 610, 2400, 'Car Parking', 'Parking'),
   point('car-gate', 250, 45, 'Car main gate', 'Vehicle entry'),
-  // Southern blocks are visual references only until footpaths are confirmed.
-  point('block-25', -640, 2900, 'Block 25', 'Block'),
-  point('block-26', -520, 2900, 'Block 26', 'Block'),
-  point('block-27', -400, 2900, 'Block 27', 'Block'),
-  point('block-28', -280, 2900, 'Block 28', 'Block'),
-  point('block-29', -160, 2900, 'Block 29', 'Block'),
-  point('block-30', -40, 2900, 'Block 30', 'Block'),
-  point('block-31', 80, 2900, 'Block 31', 'Block'),
-  point('block-32', 80, 3020, 'Block 32', 'Block'),
-  point('block-33', 80, 3140, 'Block 33', 'Block'),
-  point('block-34', 80, 3290, 'Block 34', 'Block'),
-  point('block-35', -135, 3330, 'Block 35', 'Block'),
-  point('block-36', -280, 3260, 'Block 36', 'Block'),
-  point('block-37', -365, 3150, 'Block 37', 'Block'),
-  point('block-38', -545, 3065, 'Block 38', 'Block'),
-  point('warehouse', 585, 3410, 'Warehouse', 'Landmark'),
+  // Southern blocks are visual references; mapped path stops are maintained separately.
+  point('block-25', -640, 2660, 'Block 25', 'Block'),
+  point('block-26', -520, 2660, 'Block 26', 'Block'),
+  point('block-27', -400, 2660, 'Block 27', 'Block'),
+  point('block-28', -280, 2660, 'Block 28', 'Block'),
+  point('block-29', -160, 2660, 'Block 29', 'Block'),
+  point('block-30', -40, 2660, 'Block 30', 'Block'),
+  point('block-31', 80, 2660, 'Block 31', 'Block'),
+  point('block-32', 80, 2780, 'Block 32', 'Block'),
+  point('block-33', 80, 2900, 'Block 33', 'Block'),
+  point('block-34', 80, 3050, 'Block 34', 'Block'),
+  point('block-35', -135, 3090, 'Block 35', 'Block'),
+  point('block-36', -280, 3020, 'Block 36', 'Block'),
+  point('block-37', -365, 2910, 'Block 37', 'Block'),
+  point('block-38', -545, 2825, 'Block 38', 'Block'),
+  point('warehouse', 585, 3170, 'Warehouse', 'Landmark'),
 ];
 export const mapImage = '/assets/maps/campus-map.svg';

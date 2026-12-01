@@ -32,10 +32,10 @@ test('hostel and mall paths use the user-confirmed crossings', () => {
   assert.ok(hostelToMall.path.includes('mall-midpoint'));
 });
 
-test('southern blocks are reference landmarks and do not create unconfirmed walking routes', async () => {
+test('southern blocks remain reference landmarks and only confirmed paths are routable', async () => {
   const { landmarks, mapWidth, mapHeight } = await import('../src/data/campus.js');
   assert.equal(mapWidth, 1886);
-  assert.equal(mapHeight, 3850);
+  assert.equal(mapHeight, 3610);
   for (let number = 25; number <= 38; number++) {
     const id = `block-${number}`;
     const block = landmarks.find(item => item.id === id);
@@ -47,4 +47,30 @@ test('southern blocks are reference landmarks and do not create unconfirmed walk
   const entry = nodes.find(node => node.id === 'student-entry');
   assert.ok(Math.abs(entry.x * mapWidth / 100 - 800 - 669) < 1e-9);
   assert.ok(Math.abs(entry.y * mapHeight / 100 - 90) < 1e-9);
+});
+
+
+test('Robo Park connects the paths alongside blocks 25 through 38', () => {
+  for (let number = 25; number <= 38; number++) {
+    const target = `block-${number}-path`;
+    assert.ok(locations.some(node => node.id === target), `missing ${target}`);
+    const route = findRoute(nodes, connections, 'student-entry', target);
+    assert.ok(route, `no route to ${target}`);
+    assert.ok(route.path.includes('robo-path'));
+    assert.ok(route.path.includes('block-row-junction'));
+  }
+  const row = findRoute(nodes, connections, 'block-25-path', 'block-34-path');
+  assert.ok(row.path.includes('block-31-path'));
+  const curved = findRoute(nodes, connections, 'block-34-path', 'block-38-path');
+  assert.ok(curved.path.includes('block-35-path'));
+  assert.ok(curved.path.includes('block-36-path'));
+  assert.ok(curved.path.includes('block-37-path'));
+});
+
+
+test('blocks 25 and 38 have a direct walking connection', () => {
+  const route = findRoute(nodes, connections, 'block-25-path', 'block-38-path');
+  assert.deepEqual(route.path, ['block-25-path', 'block-25-west-bend', 'block-38-west-bend', 'block-38-path']);
+  const reverse = findRoute(nodes, connections, 'block-38-path', 'block-25-path');
+  assert.deepEqual(reverse.path, [...route.path].reverse());
 });

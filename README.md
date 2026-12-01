@@ -19,4 +19,4 @@ The 2D map in `public/assets/maps/campus-map.svg` and walking graph in `src/data
 
 The graph uses relative image coordinates and weights, not metres. Search includes mapped path points and visual-only landmarks. Run `npm test` for route calculation checks.
 
-The December south sketch adds Blocks 25–38 and a warehouse as schematic searchable landmarks. Their map position relative to the previous sketch, parking identity, entrances, and footpaths require confirmation. No walking graph connections to these landmarks are assumed.
+The December south sketch adds Blocks 25–38 and a warehouse as schematic searchable landmarks. The user placed these blocks below Robo Park. Their exact positions, parking identity, and entrances require confirmation. A schematic walking path from Robo Park connects path points near Blocks 25–38, following the user’s instructions; the exact physical route and building entrances have not been surveyed.
